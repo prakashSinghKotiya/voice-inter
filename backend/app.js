@@ -75,5 +75,15 @@ export const createApp = () => {
 };
 
 const app = createApp();
+const PORT = Number(process.env.PORT) || 3000;
 
-export default app;
+try {
+    await connectDB();
+} catch {
+    process.exit(1);
+}
+
+app.listen(PORT, () => {
+    console.log(`Server is running on port ${PORT}`);
+});
+
