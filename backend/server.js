@@ -1,5 +1,5 @@
 import fs from "node:fs";
-import { createApp } from "./app.js";
+import app from "./app.js";
 import { connectDB } from "./Config/db.js";
 
 if (fs.existsSync(".env") && typeof process.loadEnvFile === "function") {
@@ -7,9 +7,12 @@ if (fs.existsSync(".env") && typeof process.loadEnvFile === "function") {
 }
 
 const PORT = Number(process.env.PORT) || 3000;
-const app = createApp();
 
-await connectDB();
+try {
+    await connectDB();
+} catch {
+    process.exit(1);
+}
 
 app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);

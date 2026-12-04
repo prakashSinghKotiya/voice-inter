@@ -8,9 +8,13 @@ export const createUserSession = async (req, res, next) => {
         const user = await User.create({ name });
         const session = await Session.create({ userId: user._id });
 
+        const isProduction =
+            process.env.NODE_ENV === "production" || process.env.VERCEL === "1";
+
         res.cookie("sid", session._id.toString(), {
             httpOnly: true,
-            sameSite: "lax",
+            secure: isProduction,
+            sameSite: isProduction ? "none" : "lax",
             signed: true,
             maxAge: 3600 * 1000,
         });
